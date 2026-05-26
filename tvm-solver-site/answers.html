@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MAP4C — TVM Practice Answers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .ans {
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .ans-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--rule);
+    flex-wrap: wrap;
+  }
+  .ans-head .qnum {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 16pt;
+    color: var(--accent);
+  }
+  .ans-head .qnum .small {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9pt;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-left: 8px;
+    font-weight: 400;
+  }
+  .ans-head .scenario {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 11pt;
+    color: var(--ink-soft);
+    flex: 1;
+    text-align: right;
+  }
+
+  .tvm-inputs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+    margin: 8px 0;
+    border: 1px solid var(--rule);
+    background: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5pt;
+  }
+  .tvm-inputs .cell {
+    padding: 6px 8px;
+    border-right: 1px solid var(--rule);
+    text-align: center;
+  }
+  .tvm-inputs .cell:last-child { border-right: none; }
+  .tvm-inputs .cell .lbl {
+    display: block;
+    font-size: 7.5pt;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .tvm-inputs .cell .val { font-weight: 700; color: var(--ink); font-size: 10pt; }
+  .tvm-inputs .cell.solve .val { color: var(--accent); }
+  .tvm-inputs .cell.solve { background: var(--tip); }
+  .tvm-inputs .cell .neg { color: var(--accent); }
+
+  .extras {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 8px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9pt;
+    color: var(--ink-soft);
+  }
+  .extras .badge {
+    background: white;
+    border: 1px solid var(--rule);
+    padding: 4px 10px;
+    border-radius: 3px;
+  }
+  .extras .badge.beg { border-color: var(--accent); color: var(--accent); }
+  .extras .badge strong { color: var(--ink); }
+
+  .final {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 2px solid var(--green);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .final .answer {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 18pt;
+    color: var(--green);
+  }
+  .final .answer .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: var(--ink-soft);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-right: 10px;
+  }
+  .final .note {
+    font-size: 10pt;
+    color: var(--ink-soft);
+    line-height: 1.4;
+    flex: 1;
+    text-align: right;
+  }
+
+  .demo-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    padding: 2px 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    margin-left: 6px;
+  }
+  .demo-badge:hover { background: #6E2C24; color: white; }
+
+  .sub-answers {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin-top: 8px;
+    font-size: 10pt;
+  }
+  .sub-answers ol {
+    margin: 4px 0 0;
+    padding-left: 24px;
+  }
+  .sub-answers ol li {
+    padding: 3px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10pt;
+  }
+  .sub-answers ol li strong {
+    color: var(--accent);
+    font-family: 'Source Sans 3', sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+
+  <nav class="nav-strip">
+    <a href="index.html" class="home">MAP4C · TVM</a>
+    <span class="sep">/</span>
+    <a href="instructions.html">Instructions</a>
+    <a href="questions.html">Questions</a>
+    <a href="answers.html" class="current">Answers</a>
+    <span class="sep">/</span>
+    <a href="demos/q1-maya-fv.html">Demos →</a>
+  </nav>
+
+  <header class="masthead">
+    <div class="left">
+      <span class="course-tag">Answer Key</span>
+      <h1>Full <em>worked solutions</em></h1>
+    </div>
+    <div class="meta">
+      <div>TVM inputs + final answers</div>
+      <div>Check, don't copy</div>
+    </div>
+  </header>
+
+  <p class="lede">Each card shows the values you should have entered, what to Solve for, and the final answer. If your numbers don't match, check the sign convention first, then P/Y / C/Y / Mode.</p>
+
+  <!-- ============ Q1 ============ -->
+  <div class="ans">
+    <div class="ans-head">
+      <div class="qnum">01 <span class="small">FV · simple savings</span><a href="demos/q1-maya-fv.html" class="demo-badge">▶ demo</a></div>
+      <div class="scenario">Maya · $150/mo for 4 yr at 4.2 %/yr</div>
+    </div>
+    <div class="tvm-inputs">
+      <div class="cell"><span class="lbl">N</span><span class="val">48</span></div>
+      <div class="cell"><span class="lbl">I%</span><span class="val">4.2</span></div>
+      <div class="cell"><span class="lbl">PV</span><span class="val">0</span></div>
+      <div class="cell"><span class="lbl">PMT</span><span class="val neg">-150</span></div>
+      <div class="cell solve"><span class="lbl">FV</span><span class="val">solve</span></div>
+      <div class="cell"><span class="lbl">Mode</span><span class="val">END</span></div>
+    </div>
+    <div class="extras">
+      <span class="badge">P/Y = <strong>12</strong></span>
+      <span class="badge">C/Y = <strong>12</strong></span>
+    </div>
+    <div class="final">
+      <div class="answer"><span class="label">FV</span>$7,825.27</div>
+      <div class="note">Maya deposited $7,200 total. Interest earned: <strong>$625.27</strong>.</div>
+    </div>
+  </div>
+
+  <!-- ============ Q2 ============ -->
+  <div class="ans">
+    <div class="ans-head">
+      <div class="qnum">02 <span class="small">PMT · loan</span><a href="demos/q2-aiden-pmt.html" class="demo-badge">▶ demo</a></div>
+      <div class="scenario">Aiden · $8,500 motorcycle loan, 6.9 %/yr, 3 yr</div>
+    </div>
+    <div class="tvm-inputs">
+      <div class="cell"><span class="lbl">N</span><span class="val">36</span></div>
+      <div class="cell"><span class="lbl">I%</span><span class="val">6.9</span></div>
+      <div class="cell"><span class="lbl">PV</span><span class="val">8500</span></div>
+      <div class="cell solve"><span class="lbl">PMT</span><span class="val">solve</span></div>
+      <div class="cell"><span class="lbl">FV</span><span class="val">0</span></div>
+      <div class="cell"><span class="lbl">Mode</span><span class="val">END</span></div>
+    </div>
+    <div class="extras">
+      <span class="badge">P/Y = <strong>12</strong></span>
+      <span class="badge">C/Y = <strong>12</strong></span>
+    </div>
+    <div class="final">
+      <div class="answer"><span class="label">PMT</span>$262.07 / month</div>
+      <div class="note">Total paid over 36 months: <strong>$9,434.41</strong>. Interest: <strong>$934.41</strong>.</div>
+    </div>
+  </div>
+
+  <!-- ============ Q3 ============ -->
+  <div class="ans">
+    <div class="ans-head">
+      <div class="qnum">03 <span class="small">PV · retirement annuity</span></div>
+      <div class="scenario">Lila · $1,200/mo for 20 yr at 5.4 %/yr</div>
+    </div>
+    <div class="tvm-inputs">
+      <div class="cell"><span class="lbl">N</span><span class="val">240</span></div>
+      <div class="cell"><span class="lbl">I%</span><span class="val">5.4</span></div>
+      <div class="cell solve"><span class="lbl">PV</span><span class="val">solve</span></div>
+      <div class="cell"><span class="lbl">PMT</span><span class="val">1200</span></div>
+      <div class="cell"><span class="lbl">FV</span><span class="val">0</span></div>
+      <div class="cell"><span class="lbl">Mode</span><span class="val">END</span></div>
+    </div>
+    <div class="extras">
+      <span class="badge">P/Y = <strong>12</strong></span>
+      <span class="badge">C/Y = <strong>12</strong></span>
+      <span class="badge">PMT is positive — money coming OUT to Lila</span>
+    </div>
+    <div class="final">
+      <div class="answer"><span class="label">PV</span>$175,888.19</div>
+      <div class="note">Lila will withdraw $288,000 total. The other <strong>$112,111.81</strong> comes from interest earned during retirement.</div>
+    </div>
+  </div>
+
+  <!-- ============ Q4 ============ -->
+  <div class="ans">
+    <div class="ans-head">
+      <div class="qnum">04 <span class="small">FV · annuity due (BEG)</span><a href="demos/q4-marcus-beg.html" class="demo-badge">▶ demo</a></div>
+      <div class="scenario">Marcus · $200/mo RRSP at BEG of month, 5 yr at 5.2 %/yr</div>
+    </div>
+    <div class="tvm-inputs">
+      <div class="cell"><span class="lbl">N</span><span class="val">60</span></div>
+      <div class="cell"><span class="lbl">I%</span><span class="val">5.2</span></div>
+      <div class="cell"><span class="lbl">PV</span><span class="val">0</span></div>
+      <div class="cell"><span class="lbl">PMT</span><span class="val neg">-200</span></div>
+      <div class="cell solve"><span class="lbl">FV</span><span class="val">solve</span></div>
+      <div class="cell"><span class="lbl">Mode</span><span class="val" style="color:var(--accent)">BEG</span></div>
+    </div>
+    <div class="extras">
+      <span class="badge">P/Y = <strong>12</strong></span>
+      <span class="badge">C/Y = <strong>12</strong></span>
+      <span class="badge beg">Mode = <strong>BEG</strong> — key step</span>
+    </div>
+    <div class="final">
+      <div class="answer"><span class="label">FV</span>$13,730.09</div>
+      <div class="note">Marcus deposited $12,000 total. Interest: <strong>$1,730.09</strong>. On END mode you'd get $13,670.81 — BEG adds ~$59.</div>
+    </div>
+  </div>
+
+  <!-- ============ Q5 ============ -->
+  <div class="ans">
+    <div class="ans-head">
+      <div class="qnum">05 <span class="small">N · savings goal</span></div>
+      <div class="scenario">Sara · $250/mo TFSA at 6 %/yr, target $25,000</div>
+    </div>
+    <div class="tvm-inputs">
+      <div class="cell solve"><span class="lbl">N</span><span class="val">solve</span></div>
+      <div class="cell"><span class="lbl">I%</span><span class="val">6</span></div>
+      <div class="cell"><span class="lbl">PV</span><span class="val">0</span></div>
+      <div class="cell"><span class="lbl">PMT</span><span class="val neg">-250</span></div>
+      <div class="cell"><span class="lbl">FV</span><span class="val">25000</span></div>
+      <div class="cell"><span class="lbl">Mode</span><span class="val">END</span></div>
+    </div>
+    <div class="extras">
+      <span class="badge">P/Y = <strong>12</strong></span>
+      <span class="badge">C/Y = <strong>12</strong></span>
+    </div>
+    <div class="final">
+      <div class="answer"><span class="label">N</span>≈ 82 months</div>
+      <div class="note">Calculator returns ~81.30 months — round <em>up</em> since she needs at least $25,000. That's <strong>6 years, 10 months</strong>.</div>
+    </div>
+  </div>
+
+  <!-- ============ Q6 ============ -->
+  <div class="ans">
+    <div class="ans-head">
+      <div class="qnum">06 <span class="small">I% · required rate</span></div>
+      <div class="scenario">Jenny · $600/mo for 5 yr, target $40,000</div>
+    </div>
+    <div class="tvm-inputs">
+      <div class="cell"><span class="lbl">N</span><span class="val">60</span></div>
+      <div class="cell solve"><span class="lbl">I%</span><span class="val">solve</span></div>
+      <div class="cell"><span class="lbl">PV</span><span class="val">0</span></div>
+      <div class="cell"><span class="lbl">PMT</span><span class="val neg">-600</span></div>
+      <div class="cell"><span class="lbl">FV</span><span class="val">40000</span></div>
+      <div class="cell"><span class="lbl">Mode</span><span class="val">END</span></div>
+    </div>
+    <div class="extras">
+      <span class="badge">P/Y = <strong>12</strong></span>
+      <span class="badge">C/Y = <strong>12</strong></span>
+    </div>
+    <div class="final">
+      <div class="answer"><span class="label">I%</span>≈ 4.22 % / year</div>
+      <div class="note">A pretty reasonable rate to find in a high-interest savings account or short-term GIC ladder.</div>
+    </div>
+  </div>
+
+  <!-- ============ Q7 ============ -->
+  <div class="ans">
+    <div class="ans-head">
+      <div class="qnum">07 <span class="small">PMT · Canadian mortgage</span><a href="demos/q7-cara-mortgage.html" class="demo-badge">▶ demo</a></div>
+      <div class="scenario">Cara · $325,000 mortgage, 4.79 %/yr SA, 25 yr amortization</div>
+    </div>
+    <div class="tvm-inputs">
+      <div class="cell"><span class="lbl">N</span><span class="val">300</span></div>
+      <div class="cell"><span class="lbl">I%</span><span class="val">4.79</span></div>
+      <div class="cell"><span class="lbl">PV</span><span class="val">325000</span></div>
+      <div class="cell solve"><span class="lbl">PMT</span><span class="val">solve</span></div>
+      <div class="cell"><span class="lbl">FV</span><span class="val">0</span></div>
+      <div class="cell"><span class="lbl">Mode</span><span class="val">END</span></div>
+    </div>
+    <div class="extras">
+      <span class="badge">P/Y = <strong>12</strong></span>
+      <span class="badge beg">C/Y = <strong>2</strong> — Canadian mortgage</span>
+    </div>
+    <div class="final">
+      <div class="answer"><span class="label">PMT</span>$1,851.55 / month</div>
+      <div class="note">Total paid: <strong>$555,465.65</strong>. Interest over 25 years: <strong>$230,465.65</strong> — more than 70% of the loan.</div>
+    </div>
+  </div>
+
+  <!-- ============ Q8 ============ -->
+  <div class="ans">
+    <div class="ans-head">
+      <div class="qnum">08 <span class="small">PMT + total + interest</span></div>
+      <div class="scenario">Marcus · $12,000 car loan, 5.49 %/yr, 4 yr</div>
+    </div>
+    <div class="tvm-inputs">
+      <div class="cell"><span class="lbl">N</span><span class="val">48</span></div>
+      <div class="cell"><span class="lbl">I%</span><span class="val">5.49</span></div>
+      <div class="cell"><span class="lbl">PV</span><span class="val">12000</span></div>
+      <div class="cell solve"><span class="lbl">PMT</span><span class="val">solve</span></div>
+      <div class="cell"><span class="lbl">FV</span><span class="val">0</span></div>
+      <div class="cell"><span class="lbl">Mode</span><span class="val">END</span></div>
+    </div>
+    <div class="extras">
+      <span class="badge">P/Y = <strong>12</strong></span>
+      <span class="badge">C/Y = <strong>12</strong></span>
+    </div>
+    <div class="sub-answers">
+      <ol>
+        <li><strong>a)</strong> PMT = $279.02 / month &nbsp; <span style="color:var(--muted)">← solve from calculator</span></li>
+        <li><strong>b)</strong> Total paid = $279.02 × 48 = $13,393.10</li>
+        <li><strong>c)</strong> Interest = $13,393.10 − $12,000 = $1,393.10</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="footer-mark">
+    <span>MAP4C · TVM Solver</span>
+    <span>Answer Key</span>
+  </div>
+</div>
+
+</body>
+</html>

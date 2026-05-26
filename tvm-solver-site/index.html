@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MAP4C — TVM Solver Resources</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .hero {
+    margin: 8px 0 28px;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-variation-settings: "opsz" 144;
+    font-size: 52pt;
+    margin: 0 0 8px;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero .sub {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 16pt;
+    color: var(--ink-soft);
+    max-width: 600px;
+    line-height: 1.4;
+  }
+
+  .calc-cta {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 8px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 20px 0 28px;
+  }
+  .calc-cta .text {
+    flex: 1;
+  }
+  .calc-cta .text strong {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9pt;
+    font-weight: 700;
+    color: var(--tip);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .calc-cta .text .desc {
+    font-size: 12pt;
+    color: var(--paper);
+  }
+  .calc-cta a {
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10pt;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .calc-cta a:hover { background: #6E2C24; }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9pt;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin: 32px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 800px) {
+    .cards { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 500px) {
+    .cards { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 20px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    border-color: var(--accent-soft);
+  }
+  .card .num {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 32pt;
+    color: var(--accent);
+    line-height: 0.85;
+    font-variant-numeric: lining-nums;
+    margin-bottom: 4px;
+  }
+  .card .title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 16pt;
+    line-height: 1.15;
+    margin: 0;
+  }
+  .card .title em { font-style: italic; color: var(--accent); }
+  .card .desc {
+    font-size: 10.5pt;
+    color: var(--ink-soft);
+    line-height: 1.4;
+    flex: 1;
+  }
+  .card .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8pt;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 6px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--rule);
+  }
+  .card .tag .arrow {
+    float: right;
+    color: var(--accent);
+  }
+
+  .card.big {
+    grid-column: span 2;
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .card.big .num { color: var(--tip); }
+  .card.big .title { color: var(--paper); }
+  .card.big .title em { color: var(--accent-soft); }
+  .card.big .desc { color: #C8C5BD; }
+  .card.big .tag { color: var(--tip-edge); border-top-color: rgba(255,255,255,0.15); }
+  .card.big:hover {
+    border-color: var(--accent);
+  }
+
+  .demo-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 800px) {
+    .demo-cards { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 500px) {
+    .demo-cards { grid-template-columns: 1fr; }
+  }
+  .demo-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 14px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform 0.15s, border-color 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-left: 3px solid var(--accent);
+  }
+  .demo-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    border-left-color: var(--accent);
+  }
+  .demo-card .qid {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9pt;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .demo-card .title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 13pt;
+    line-height: 1.2;
+    margin: 2px 0 4px;
+  }
+  .demo-card .what {
+    font-size: 9.5pt;
+    color: var(--ink-soft);
+    line-height: 1.35;
+  }
+  .demo-card .what code {
+    background: var(--code-bg);
+    color: var(--accent);
+    padding: 0 4px;
+    border-radius: 2px;
+    font-size: 8.5pt;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .footnote {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-size: 9.5pt;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage narrow">
+
+  <div style="font-family:'JetBrains Mono',monospace;font-size:9pt;font-weight:700;letter-spacing:0.2em;color:var(--accent);margin-bottom:10px;">
+    MAP4C · GRADE 12 COLLEGE MATH
+  </div>
+
+  <div class="hero">
+    <h1>TVM Solver <em>resources</em></h1>
+    <div class="sub">Everything you need to work through annuities, loans, and mortgages using the time value of money calculator.</div>
+  </div>
+
+  <div class="calc-cta">
+    <div class="text">
+      <strong>Open the calculator</strong>
+      <div class="desc">The DDSB-hosted TVM Solver you'll use for every problem.</div>
+    </div>
+    <a href="https://script.google.com/a/macros/ddsb.ca/s/AKfycbwwyuzTAxStW8ZU8fZbsk2OQa3kc4XN92JjNEzzWqsa6hB0TWmcNXUn2jBhEAf84vll/exec" target="_blank">Launch TVM →</a>
+  </div>
+
+  <div class="section-label">Start here</div>
+  <div class="cards">
+    <a class="card" href="instructions.html">
+      <div class="num">01</div>
+      <h2 class="title"><em>How</em> to use it</h2>
+      <p class="desc">The five variables, sign convention, P/Y vs C/Y, Mode END vs BEG, and a worked example.</p>
+      <div class="tag">Reference <span class="arrow">→</span></div>
+    </a>
+    <a class="card" href="questions.html">
+      <div class="num">02</div>
+      <h2 class="title">Practice <em>problems</em></h2>
+      <p class="desc">Eight annuity and loan problems covering FV, PMT, PV, N, I%, and Canadian mortgages.</p>
+      <div class="tag">8 questions <span class="arrow">→</span></div>
+    </a>
+    <a class="card" href="answers.html">
+      <div class="num">03</div>
+      <h2 class="title">Worked <em>answers</em></h2>
+      <p class="desc">TVM inputs, the variable to solve for, and the final answer with totals and interest shown.</p>
+      <div class="tag">Self-check <span class="arrow">→</span></div>
+    </a>
+  </div>
+
+  <div class="section-label">Animated walkthroughs · four examples</div>
+  <div class="demo-cards">
+    <a class="demo-card" href="demos/q1-maya-fv.html">
+      <div class="qid">Demo 1 · Q1</div>
+      <div class="title">Maya's savings</div>
+      <div class="what">Solve for <code>FV</code> · simple monthly deposits</div>
+    </a>
+    <a class="demo-card" href="demos/q2-aiden-pmt.html">
+      <div class="qid">Demo 2 · Q2</div>
+      <div class="title">Aiden's loan</div>
+      <div class="what">Solve for <code>PMT</code> · sign convention for PV</div>
+    </a>
+    <a class="demo-card" href="demos/q4-marcus-beg.html">
+      <div class="qid">Demo 3 · Q4</div>
+      <div class="title">Marcus's RRSP</div>
+      <div class="what">Solve for <code>FV</code> · switching to <code>BEG</code> mode</div>
+    </a>
+    <a class="demo-card" href="demos/q7-cara-mortgage.html">
+      <div class="qid">Demo 4 · Q7</div>
+      <div class="title">Cara's mortgage</div>
+      <div class="what">Solve for <code>PMT</code> · Canadian <code>C/Y = 2</code></div>
+    </a>
+  </div>
+
+  <div class="footnote">
+    <span>MAP4C · Mr. Westcott · DDSB</span>
+    <span>Built with HTML, CSS, vanilla JS</span>
+  </div>
+</div>
+
+</body>
+</html>

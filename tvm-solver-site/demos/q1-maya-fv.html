@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MAP4C — Q1 Maya · Future Value Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<div class="stage">
+
+  <nav class="nav-strip">
+    <a href="../index.html" class="home">MAP4C · TVM</a>
+    <span class="sep">/</span>
+    <a href="../instructions.html">Instructions</a>
+    <a href="../questions.html">Questions</a>
+    <span class="sep">/</span>
+    <span style="opacity:0.6">Demos:</span>
+    <a href="q1-maya-fv.html" class="current">Q1 · Maya FV</a>
+    <a href="q2-aiden-pmt.html" >Q2 · Aiden PMT</a>
+    <a href="q4-marcus-beg.html" >Q4 · Marcus BEG</a>
+    <a href="q7-cara-mortgage.html" >Q7 · Cara Mortgage</a>
+    <span class="sep">/</span>
+    <a href="../answers.html">Answers</a>
+  </nav>
+
+  <header class="masthead">
+    <div class="left">
+      <span class="course-tag">MAP4C · Demo 1 of 4</span>
+      <h1>Future Value <em>of a savings annuity</em></h1>
+    </div>
+    <div class="meta">
+      <div>Example: Q1 · Maya (handout)</div>
+      <div>Solving for: FV</div>
+    </div>
+  </header>
+
+  <div class="demo-grid">
+
+    <!-- ============ CALCULATOR ============ -->
+    <div class="calc-wrap" id="calcWrap">
+      <div class="calc-header">
+        <h2 class="calc-title">TVM Finance</h2>
+        <div class="calc-info">
+          Find any TVM variable (N, I%, PV, PMT, FV) when you know the other four. Enter known values, then click <strong>Solve</strong> next to the unknown.
+        </div>
+      </div>
+
+      <div class="calc-card">
+        <h3 class="calc-subtitle">TVM Solver</h3>
+        <div class="solver-banner">Fill in known values, then click Solve next to the variable you want.</div>
+
+        <div class="row"><div class="label"><span class="k">N</span><span class="desc">Periods</span></div><div class="input placeholder" id="in-N">e.g. 300</div><button class="solve-btn" id="btn-N">Solve</button></div>
+        <div class="row"><div class="label"><span class="k">I%</span><span class="desc">Annual Rate</span></div><div class="input placeholder" id="in-I">e.g. 5.5</div><button class="solve-btn" id="btn-I">Solve</button></div>
+        <div class="row"><div class="label"><span class="k">PV</span><span class="desc">Present Value</span></div><div class="input placeholder" id="in-PV">e.g. 350000</div><button class="solve-btn" id="btn-PV">Solve</button></div>
+        <div class="row"><div class="label"><span class="k">PMT</span><span class="desc">Payment</span></div><div class="input placeholder" id="in-PMT">e.g. -2100</div><button class="solve-btn" id="btn-PMT">Solve</button></div>
+        <div class="row"><div class="label"><span class="k">FV</span><span class="desc">Future Value</span></div><div class="input placeholder" id="in-FV">e.g. 0</div><button class="solve-btn" id="btn-FV">Solve</button></div>
+
+        <div class="calc-bottom" id="calcBottom">
+          <div class="field"><label>P/Y</label>
+            <select id="py-select"><option>12 — Monthly</option><option>1 — Annual</option></select>
+          </div>
+          <div class="field"><label>C/Y</label>
+            <select id="cy-select"><option>12 — Monthly</option><option>2 — Semi-Annual</option><option>1 — Annual</option></select>
+          </div>
+          <div class="field"><label>MODE</label>
+            <span class="mode-toggle">
+              <button class="on" id="mode-end">END</button>
+              <button id="mode-beg">BEG</button>
+            </span>
+          </div>
+        </div>
+
+        <div class="calc-footer">
+          <button>↺ Reset</button>
+          <button>Mortgage</button>
+          <button>Savings</button>
+          <button>Borrowing</button>
+        </div>
+      </div>
+
+      <svg class="cursor" id="cursor" viewBox="0 0 22 22" style="top: 50%; left: 50%;">
+        <path d="M 3 2 L 3 18 L 7 14 L 10 20 L 13 19 L 10 13 L 16 13 Z"
+              fill="white" stroke="#1A2332" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+
+      <div class="result-banner" id="resultBanner">
+        <div class="label" id="resultLabel">Computed</div>
+        <div class="value" id="resultValue">$0.00</div>
+        <div class="note" id="resultNote"></div>
+      </div>
+    </div>
+
+    <!-- ============ SIDE PANEL ============ -->
+    <div class="side">
+      <div class="problem-card">
+        <div class="tag">Question 1 · simple FV</div>
+        <div class="text">Maya deposits <strong>$150</strong> at the end of each month into a savings account paying <strong>4.2 %/year</strong> compounded monthly. How much will she have after <strong>4 years</strong>?</div>
+      </div>
+
+      <div class="caption-card">
+        <div class="step-indicator">
+          <span class="step-num" id="stepNum">STEP 0 / ?</span>
+          <div class="dots" id="dots"></div>
+        </div>
+        <h3 id="stepTitle">Ready to start</h3>
+        <p class="why" id="stepWhy">Press <code>PLAY</code> to walk through this problem on the TVM calculator.</p>
+      </div>
+
+      <div class="controls">
+        <button id="restartBtn">↺ Restart</button>
+        <button class="play" id="playBtn">▶ Play</button>
+        <button id="nextBtn">Step →</button>
+      </div>
+      <div class="speed-control">
+        <span>Speed</span>
+        <div class="pills" id="speedPills">
+          <button class="pill" data-speed="0.5">0.5×</button>
+          <button class="pill on" data-speed="1">1×</button>
+          <button class="pill" data-speed="1.5">1.5×</button>
+          <button class="pill" data-speed="2">2×</button>
+        </div>
+      </div>
+
+      <div style="font-family:'JetBrains Mono',monospace;font-size:8.5pt;color:var(--muted);letter-spacing:0.08em;padding:0 4px;">
+        Keys: <strong>Space</strong> play/pause · <strong>→</strong> step · <strong>R</strong> restart
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-mark">
+    <span>MAP4C · TVM Solver Walkthroughs</span>
+    <span>Q1 · FV</span>
+  </div>
+</div>
+
+<script>
+  window.DEMO_CONFIG = {
+  "answer": {
+    "value": 7825.27,
+    "field": "FV",
+    "fieldText": "7825.27",
+    "label": "FV — Future Value",
+    "note": "Maya will have <strong>$7,825.27</strong> in her account. She deposited $7,200 over 48 months — the extra $625.27 is interest."
+  },
+  "steps": [
+    {
+      "title": "Read the problem",
+      "why": "Maya makes deposits at the <em>end</em> of each month. That's an ordinary annuity. We need to find the future value <code>FV</code>."
+    },
+    {
+      "title": "Enter N — number of periods",
+      "why": "Monthly deposits for 4 years means <code>4 × 12 = 48</code> deposits.",
+      "target": "N",
+      "value": "48"
+    },
+    {
+      "title": "Enter I% — annual rate",
+      "why": "Type the rate as a percent — <code>4.2</code>, not <code>0.042</code>.",
+      "target": "I",
+      "value": "4.2"
+    },
+    {
+      "title": "Enter PV — present value",
+      "why": "Maya starts with nothing in the account, so <code>PV = 0</code>.",
+      "target": "PV",
+      "value": "0"
+    },
+    {
+      "title": "Enter PMT — payment",
+      "why": "Deposits are money going IN, so PMT is <em>negative</em>: <code>-150</code>. The sign convention matters.",
+      "target": "PMT",
+      "value": "-150"
+    },
+    {
+      "title": "Check P/Y, C/Y, and Mode",
+      "why": "<code>P/Y = 12</code> (monthly), <code>C/Y = 12</code> (compounded monthly), <code>Mode = END</code> (deposits at end of month). All correct.",
+      "target": "BOTTOM"
+    },
+    {
+      "title": "Click Solve next to FV",
+      "why": "FV is the only blank. Click its Solve button and the calculator returns the future value.",
+      "target": "SOLVE_FV"
+    },
+    {
+      "title": "Read the answer",
+      "why": "Maya will have <code>$7,825.27</code> after 4 years. Total deposited: $7,200. Interest earned: <code>$625.27</code>.",
+      "target": "REVEAL"
+    }
+  ]
+};
+</script>
+<script src="../assets/demo-engine.js"></script>
+</body>
+</html>

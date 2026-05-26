@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MAP4C — TVM Solver Instructions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  /* Page-specific extras */
+  .vars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 22px;
+    margin: 6px 0 8px;
+  }
+  .var {
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    align-items: baseline;
+    gap: 10px;
+    padding: 5px 0;
+    border-bottom: 1px dotted var(--rule);
+  }
+  .var:nth-last-child(-n+2) { border-bottom: none; }
+  .var .key {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 10pt;
+    color: var(--accent);
+    background: var(--code-bg);
+    padding: 2px 6px;
+    text-align: center;
+    border-radius: 2px;
+  }
+  .var .desc { font-size: 10.5pt; color: var(--ink); }
+
+  .signs {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 2.5fr;
+    border: 1px solid var(--rule);
+    margin: 8px 0;
+    font-size: 10.5pt;
+    background: #fff;
+  }
+  .signs > div {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .signs > div:nth-child(n+4) { border-bottom: none; }
+  .signs > div:not(:nth-child(3n+3)) { border-right: 1px solid var(--rule); }
+  .signs .hd {
+    font-weight: 700;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5pt;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .signs .neg { color: var(--accent); font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+  .signs .pos { color: var(--blue); font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+
+  ul.tight { list-style: none; padding-left: 0; margin: 4px 0; }
+  ul.tight li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 6px;
+    font-size: 10.5pt;
+  }
+  ul.tight li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .example {
+    border: 1px solid var(--tip-edge);
+    background: linear-gradient(135deg, var(--tip) 0%, #F8EFE0 100%);
+    padding: 12px 16px;
+    margin: 12px 0;
+    position: relative;
+    border-radius: 4px;
+  }
+  .example::before {
+    content: "WORKED EXAMPLE";
+    position: absolute;
+    top: -9px;
+    left: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    background: var(--paper);
+    padding: 0 6px;
+    color: var(--accent);
+  }
+  .example .prompt {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 11pt;
+    margin-bottom: 8px;
+    color: var(--ink-soft);
+  }
+  .example .setup {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5pt;
+    margin: 8px 0;
+  }
+  .example .answer {
+    border-top: 1px dashed var(--tip-edge);
+    padding-top: 8px;
+    margin-top: 8px;
+    font-size: 10.5pt;
+  }
+  .example .answer strong {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 12pt;
+  }
+
+  .trouble {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 8px 0;
+  }
+  .trouble .card {
+    border-left: 3px solid var(--accent);
+    padding: 8px 12px;
+    background: #fff;
+    font-size: 10pt;
+  }
+  .trouble .card .head {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+
+  .demo-tip {
+    margin-top: 24px;
+    padding: 14px 18px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .demo-tip .text {
+    font-size: 11pt;
+    line-height: 1.4;
+  }
+  .demo-tip .text strong { color: var(--tip); }
+  .demo-tip a {
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border: none;
+  }
+  .demo-tip a:hover { background: #6E2C24; }
+</style>
+</head>
+<body>
+
+<div class="stage narrow">
+
+  <nav class="nav-strip">
+    <a href="index.html" class="home">MAP4C · TVM</a>
+    <span class="sep">/</span>
+    <a href="instructions.html" class="current">Instructions</a>
+    <a href="questions.html">Questions</a>
+    <a href="answers.html">Answers</a>
+    <span class="sep">/</span>
+    <a href="demos/q1-maya-fv.html">Demos →</a>
+  </nav>
+
+  <header class="masthead">
+    <div class="left">
+      <span class="course-tag">MAP4C</span>
+      <h1>Using the <em>TVM Solver</em></h1>
+    </div>
+    <div class="meta">
+      <div>Annuities · Loans · Mortgages</div>
+      <div>Reference handout</div>
+    </div>
+  </header>
+
+  <p class="lede">The Time Value of Money solver finds any one of five financial variables when you know the other four. Type the values you know, then click <strong>Solve</strong> next to the one you want to find.</p>
+
+  <div class="toolbar">
+    <span class="label">Open the calculator</span>
+    <a href="https://script.google.com/a/macros/ddsb.ca/s/AKfycbwwyuzTAxStW8ZU8fZbsk2OQa3kc4XN92JjNEzzWqsa6hB0TWmcNXUn2jBhEAf84vll/exec" target="_blank">script.google.com/.../TVM Solver →</a>
+  </div>
+
+  <h2>The five variables</h2>
+  <div class="vars">
+    <div class="var"><span class="key">N</span><span class="desc">Number of payment periods</span></div>
+    <div class="var"><span class="key">I%</span><span class="desc">Annual rate as percent (<code>5.5</code>, not <code>0.055</code>)</span></div>
+    <div class="var"><span class="key">PV</span><span class="desc">Present value (lump sum today)</span></div>
+    <div class="var"><span class="key">PMT</span><span class="desc">Regular payment or deposit</span></div>
+    <div class="var"><span class="key">FV</span><span class="desc">Future value (lump sum at end)</span></div>
+    <div class="var"><span class="key">P/Y</span><span class="desc">Payments per year (monthly = <code>12</code>)</span></div>
+  </div>
+
+  <h2>Sign convention — read this first</h2>
+  <p>Money you give up is <strong>negative</strong>. Money you receive is <strong>positive</strong>. Get this wrong and the calculator returns the right number with the wrong sign, or won't solve at all.</p>
+  <div class="signs">
+    <div class="hd">Cash flow</div>
+    <div class="hd">Sign</div>
+    <div class="hd">Examples</div>
+    <div>Money you put <strong>IN</strong></div>
+    <div class="neg">– negative</div>
+    <div>Deposits to savings, loan payments you make</div>
+    <div>Money you take <strong>OUT</strong></div>
+    <div class="pos">+ positive</div>
+    <div>Loan amount you receive, withdrawals from savings</div>
+  </div>
+
+  <h2>P/Y, C/Y, and Mode</h2>
+  <ul class="tight">
+    <li><strong>C/Y</strong> is compounding periods per year. Usually matches P/Y. <em>For Canadian mortgages, set <code>C/Y = 2</code> while P/Y stays at <code>12</code>.</em></li>
+    <li><strong>Mode END</strong> — payment at the end of the period. Most loans and savings (ordinary annuity).</li>
+    <li><strong>Mode BEG</strong> — payment at the beginning. Leases, RRSP contributions made at start of month (annuity due).</li>
+  </ul>
+
+  <h2>Quick walkthrough</h2>
+  <div class="example">
+    <div class="prompt">You deposit $300 at the end of each month into an account paying 4.8 %/year compounded monthly. How much after 3 years?</div>
+    <div class="setup">
+      <span><code>N</code> = 36</span>
+      <span><code>I%</code> = 4.8</span>
+      <span><code>PV</code> = 0</span>
+      <span><code>PMT</code> = –300</span>
+      <span><code>FV</code> = solve</span>
+      <span><code>P/Y</code> = <code>C/Y</code> = 12</span>
+    </div>
+    <div class="answer">Mode = END. Click <code>Solve</code> beside FV. &nbsp;Answer: <strong>$3,861.96</strong></div>
+  </div>
+
+  <h2>If something goes wrong</h2>
+  <div class="trouble">
+    <div class="card">
+      <div class="head">Too many blanks</div>
+      You only get one blank. Fill four values, then Solve for the fifth.
+    </div>
+    <div class="card">
+      <div class="head">Mortgage way off</div>
+      Set <code>C/Y = 2</code>, not <code>12</code>. Canadian mortgages compound semi-annually.
+    </div>
+    <div class="card">
+      <div class="head">Reset between problems</div>
+      Mode and old values carry over. Hit <strong>Reset</strong> when switching questions.
+    </div>
+  </div>
+
+  <div class="demo-tip">
+    <div class="text">
+      <strong>New to this?</strong> Watch the animated demos — they show every keystroke for four worked examples.
+    </div>
+    <a href="demos/q1-maya-fv.html">Start with Demo 1 →</a>
+  </div>
+
+  <div class="footer-mark">
+    <span>MAP4C · TVM Solver</span>
+    <span>Instructions</span>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MAP4C — TVM Practice Problems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .problems {
+    counter-reset: q;
+    margin-top: 10px;
+  }
+  .problem {
+    counter-increment: q;
+    display: grid;
+    grid-template-columns: 50px 1fr 130px;
+    gap: 16px;
+    align-items: start;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .problem:last-of-type { border-bottom: none; }
+  .problem::before {
+    content: counter(q, decimal-leading-zero);
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 26pt;
+    color: var(--accent);
+    line-height: 0.9;
+    font-variant-numeric: lining-nums;
+  }
+  .problem .body {
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+  .problem .body em { font-style: italic; color: var(--ink-soft); }
+  .problem .body .sub {
+    display: block;
+    margin-top: 4px;
+    font-size: 10pt;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .problem .solve {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9pt;
+    color: var(--muted);
+  }
+  .problem .solve .pill {
+    display: inline-block;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    padding: 3px 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-top: 2px;
+    border-radius: 3px;
+  }
+  .problem .solve .demo-link {
+    display: block;
+    margin-top: 8px;
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 4px 8px;
+    border: 1px dashed var(--accent-soft);
+    border-radius: 3px;
+  }
+  .problem .solve .demo-link:hover {
+    background: var(--tip);
+  }
+  .problem .body ol.sub-parts {
+    margin: 6px 0 0;
+    padding-left: 20px;
+  }
+  .problem .body ol.sub-parts li { margin-bottom: 3px; }
+
+  .print-note {
+    background: var(--tip);
+    border: 1px solid var(--tip-edge);
+    border-radius: 4px;
+    padding: 8px 14px;
+    font-size: 10pt;
+    margin-bottom: 16px;
+    color: var(--ink-soft);
+  }
+  .print-note strong { color: var(--accent); }
+
+  @media print {
+    .nav-strip, .print-note, .demo-link { display: none !important; }
+    body { background: white; }
+    .stage { padding: 0.5in; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage narrow">
+
+  <nav class="nav-strip">
+    <a href="index.html" class="home">MAP4C · TVM</a>
+    <span class="sep">/</span>
+    <a href="instructions.html">Instructions</a>
+    <a href="questions.html" class="current">Questions</a>
+    <a href="answers.html">Answers</a>
+    <span class="sep">/</span>
+    <a href="demos/q1-maya-fv.html">Demos →</a>
+  </nav>
+
+  <header class="masthead">
+    <div class="left">
+      <span class="course-tag">Practice</span>
+      <h1><em>Eight problems</em>, one calculator</h1>
+    </div>
+    <div class="meta">
+      <div>Show your inputs</div>
+      <div>Round money to the cent</div>
+    </div>
+  </header>
+
+  <div class="print-note">
+    <strong>Need help?</strong> Four of these problems have animated walkthroughs — look for the <em>Watch demo</em> links. Check your answers on the <a href="answers.html">Answers page</a>.
+  </div>
+
+  <div class="problems">
+
+    <div class="problem">
+      <div class="body">
+        Maya deposits $150 at the end of each month into a savings account paying 4.2 %/year compounded monthly. <strong>How much will she have after 4 years?</strong>
+      </div>
+      <div class="solve">
+        <div>Solve for</div>
+        <div class="pill">FV</div>
+        <a class="demo-link" href="demos/q1-maya-fv.html">▶ Watch demo</a>
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="body">
+        Aiden borrows $8,500 to buy a used motorcycle. The bank charges 6.9 %/year compounded monthly and he repays the loan with equal monthly payments over 3 years. <strong>What is his monthly payment?</strong>
+      </div>
+      <div class="solve">
+        <div>Solve for</div>
+        <div class="pill">PMT</div>
+        <a class="demo-link" href="demos/q2-aiden-pmt.html">▶ Watch demo</a>
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="body">
+        Lila wants to retire and withdraw $1,200 at the end of each month for 20 years. Her account earns 5.4 %/year compounded monthly during retirement. <strong>How much does she need on the day she retires?</strong>
+        <span class="sub">hint: PMT is what she receives each month — watch the sign</span>
+      </div>
+      <div class="solve">
+        <div>Solve for</div>
+        <div class="pill">PV</div>
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="body">
+        Marcus contributes $200 to his RRSP at the <em>beginning</em> of each month for 5 years. The account earns 5.2 %/year compounded monthly. <strong>How much is in the RRSP after 5 years?</strong>
+        <span class="sub">set Mode = BEG</span>
+      </div>
+      <div class="solve">
+        <div>Solve for</div>
+        <div class="pill">FV</div>
+        <a class="demo-link" href="demos/q4-marcus-beg.html">▶ Watch demo</a>
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="body">
+        Sara is saving for a down payment. She deposits $250 at the end of each month into a TFSA earning 6 %/year compounded monthly. <strong>How many months until her balance reaches $25,000?</strong>
+      </div>
+      <div class="solve">
+        <div>Solve for</div>
+        <div class="pill">N</div>
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="body">
+        Jenny wants $40,000 in 5 years for a wedding. She can afford to deposit $600 at the end of each month. <strong>What annual interest rate (compounded monthly) does she need to earn?</strong>
+      </div>
+      <div class="solve">
+        <div>Solve for</div>
+        <div class="pill">I%</div>
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="body">
+        Cara is buying a house and takes a mortgage of $325,000 at 4.79 %/year compounded semi-annually, amortized over 25 years with monthly payments. <strong>What is her monthly payment?</strong>
+        <span class="sub">Canadian mortgage: P/Y = 12, C/Y = 2</span>
+      </div>
+      <div class="solve">
+        <div>Solve for</div>
+        <div class="pill">PMT</div>
+        <a class="demo-link" href="demos/q7-cara-mortgage.html">▶ Watch demo</a>
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="body">
+        Marcus finances a $12,000 used car at 5.49 %/year compounded monthly for 4 years with monthly payments.
+        <ol class="sub-parts">
+          <li>What is the monthly payment?</li>
+          <li>What is the total amount he pays over the life of the loan?</li>
+          <li>How much of that total is interest?</li>
+        </ol>
+      </div>
+      <div class="solve">
+        <div>Solve for</div>
+        <div class="pill">PMT +</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-mark">
+    <span>MAP4C · TVM Solver</span>
+    <span>Practice Problems</span>
+  </div>
+</div>
+
+</body>
+</html>
